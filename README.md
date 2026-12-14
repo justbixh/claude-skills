@@ -2,6 +2,10 @@
 
 My [Claude Code](https://claude.com/claude-code) skills. One folder per skill under `skills/`.
 
+![Install the plugin in one command, ask for an explainer, explore it in the browser](docs/demo.gif)
+
+[Full-quality video (MP4)](docs/demo.mp4)
+
 | Skill | What it does |
 |---|---|
 | [`isometric-explainer`](skills/isometric-explainer) | Builds an interactive 3D isometric explainer of how a system works (single HTML file, Three.js): chapters, camera flights between them, live controls and free orbit/zoom. Works for any topic; ships with a load-balancing demo and a full Kafka example. |
