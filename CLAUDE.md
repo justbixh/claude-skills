@@ -13,7 +13,9 @@ mkdir skills/<name>   # write skills/<name>/SKILL.md
 ln -s ~/projects/claude-skills/skills/<name> ~/.claude/skills/<name>
 ```
 
-Then add a row to the skills table in `README.md`.
+Then add a row to the skills table in `README.md`, add the skill's path to the `skills` list in `.claude-plugin/plugin.json`, and bump that file's `version`.
+
+The repo is also a Claude Code plugin marketplace (marketplace `justbixh`, one plugin `justbixh-skills` whose source is the repo root, the same shape as mattpocock/skills). Users install it with the one-liner in `README.md`, and skills are invoked as `/justbixh-skills:<name>`. Check a manifest change locally before pushing: `claude plugin marketplace add "$PWD" && claude plugin install justbixh-skills@justbixh && claude plugin details justbixh-skills`, then `claude plugin uninstall justbixh-skills@justbixh && claude plugin marketplace remove justbixh`; your symlinked copy is what you use day to day.
 
 Only skills authored here belong in the repo. The other entries in `~/.claude/skills` (`ardia`, `cua-driver`, `rex`, `synced/`, `.trash/`) are tool- or app-managed; never copy them in.
 

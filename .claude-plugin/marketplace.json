@@ -1,0 +1,17 @@
+{
+  "name": "justbixh",
+  "owner": {
+    "name": "justbixh",
+    "url": "https://github.com/justbixh"
+  },
+  "description": "justbixh's Claude Code skills, as an installable plugin.",
+  "plugins": [
+    {
+      "name": "justbixh-skills",
+      "source": "./",
+      "description": "justbixh's skills: isometric-explainer (interactive 3D isometric explainers of how systems work).",
+      "category": "productivity",
+      "keywords": ["skills", "explainer", "animation", "three.js", "system-design"]
+    }
+  ]
+}

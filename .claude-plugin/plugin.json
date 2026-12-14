@@ -1,0 +1,15 @@
+{
+  "name": "justbixh-skills",
+  "version": "1.0.0",
+  "description": "justbixh's Claude Code skills: isometric-explainer builds interactive 3D isometric explainers of how a system works.",
+  "author": {
+    "name": "justbixh",
+    "url": "https://github.com/justbixh"
+  },
+  "repository": "https://github.com/justbixh/claude-skills",
+  "license": "MIT",
+  "keywords": ["skills", "explainer", "animation", "three.js", "system-design"],
+  "skills": [
+    "./skills/isometric-explainer"
+  ]
+}

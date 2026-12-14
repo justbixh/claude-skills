@@ -8,9 +8,18 @@ My [Claude Code](https://claude.com/claude-code) skills. One folder per skill un
 
 ## Install
 
+One command, in your terminal:
+
 ```sh
-git clone https://github.com/justbixh/claude-skills.git ~/projects/claude-skills
-ln -s ~/projects/claude-skills/skills/isometric-explainer ~/.claude/skills/isometric-explainer
+claude plugin marketplace add justbixh/claude-skills && claude plugin install justbixh-skills@justbixh
 ```
 
-Or copy `skills/<name>` into `~/.claude/skills/`. Start a new Claude Code session so it picks the skill up, then run `/isometric-explainer`.
+Or inside Claude Code: `/plugin marketplace add justbixh/claude-skills`, then `/plugin install justbixh-skills@justbixh`.
+
+Start a new Claude Code session, then use a skill with its plugin prefix:
+
+```
+/justbixh-skills:isometric-explainer explain how Redis caching works
+```
+
+Update with `claude plugin marketplace update justbixh`. To hack on the skills, clone the repo and symlink `skills/<name>` into `~/.claude/skills/` instead.
