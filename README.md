@@ -10,29 +10,20 @@ My [Claude Code](https://claude.com/claude-code) skills. One folder per skill un
 |---|---|
 | [`isometric-explainer`](skills/isometric-explainer) | Builds an interactive 3D isometric explainer of how a system works (single HTML file, Three.js): chapters, camera flights between them, live controls and free orbit/zoom. Works for any topic; ships with a load-balancing demo and a full Kafka example. |
 
-## 1. Install Claude Code
+## Install
 
-Skip this if `claude --version` already works. You need a Claude Pro, Max, Ultra, Team, Enterprise or Console account (the free plan doesn't include Claude Code).
-
-```sh
-# macOS, Linux, WSL
-curl -fsSL https://claude.ai/install.sh | bash
-
-# Windows PowerShell
-irm https://claude.ai/install.ps1 | iex
-```
-
-Other options: `brew install --cask claude-code`, or `npm install -g @anthropic-ai/claude-code@latest` (Node.js 18+). Then run `claude` once and follow the browser prompts to log in. Full guide: [code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup).
-
-## 2. Install the skills
-
-One command, in your terminal:
+**From your terminal** (one line):
 
 ```sh
 claude plugin marketplace add justbixh/claude-skills && claude plugin install justbixh-skills@justbixh
 ```
 
-Or inside Claude Code: `/plugin marketplace add justbixh/claude-skills`, then `/plugin install justbixh-skills@justbixh`.
+**From inside Claude Code** (run these two slash commands, one after the other):
+
+```
+/plugin marketplace add justbixh/claude-skills
+/plugin install justbixh-skills@justbixh
+```
 
 Start a new Claude Code session, then use a skill with its plugin prefix:
 
