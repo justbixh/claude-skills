@@ -14,6 +14,10 @@ _Avoid_: video, animation, demo
 One idea with its own eyebrow, title, camera view and scene.
 _Avoid_: scene, slide, step
 
+**Kept view**:
+The viewer's own camera position and angle, carried from chapter to chapter until they reset it.
+_Avoid_: locked camera, saved view
+
 ### Things on stage
 
 **Actor**:

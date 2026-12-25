@@ -8,8 +8,7 @@ My [Claude Code](https://claude.com/claude-code) skills. One folder per skill un
 
 | Skill | What it does |
 |---|---|
-| [`isometric-explainer`](skills/isometric-explainer) | Builds an interactive 3D isometric explainer of how a system works (single HTML file, Three.js): chapters, camera flights between them, live controls and free orbit/zoom. Works for any topic; ships with a load-balancing demo and a full Kafka example. |
-| [`isometric-explainer-keep-view`](skills/isometric-explainer-keep-view) | Same as `isometric-explainer`, but the view stays where you put it: rotate, pan or zoom once and the next chapters keep that view until you press **Reset view**. |
+| [`isometric-explainer`](skills/isometric-explainer) | Builds an interactive 3D isometric explainer of how a system works (single HTML file, Three.js): chapters, camera flights between them, live controls and free orbit/zoom. Move the view and it stays put across chapters until you press **Reset view**. Works for any topic; ships with a load-balancing demo and a full Kafka example. |
 
 ## Install
 

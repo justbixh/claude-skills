@@ -37,7 +37,7 @@ The reference is a live 3D web page, screen-recorded at 1280×720 with a webcam 
 - **Labels:** HTML pills pinned to 3D points. White with a soft shadow (default), `dark`, `blue`, `purple`, `red`, `ghost` (grey text), `plain` (no pill), `mono`, `big`.
 - **HUD:**
   - Status pills sit at the top right (`7 msg/s` dark, `Processed twice` red, a round counter).
-  - `Reset view` appears at the top-right corner only after the user orbits.
+  - `Reset view` appears at the top-right corner only after the user orbits. It flies back to the current chapter's camera and turns the chapter flights back on.
   - Controls sit in a white rounded bar at the bottom left: a blue-thumb slider, round `−`/`+` buttons, then `Pause` and `Reset`. The bar appears only when a chapter has controls.
   - There are no visible chapter numbers; the faint dots on the right edge are optional.
 - **Motion:**
@@ -47,7 +47,7 @@ The reference is a live 3D web page, screen-recorded at 1280×720 with a webcam 
   - Counters and lag update live.
 - **Chapter change:**
   - The old scene fades out and sinks into the floor (0.45 s) while the new one fades in and grows up from it (0.7 s).
-  - The camera flies to the new pose (1.3 s, ease-in-out cubic).
+  - The camera flies to the new pose (1.3 s, ease-in-out cubic), but only if the viewer hasn't moved it. After an orbit, pan or zoom, every following chapter opens in the viewer's own view until they press `Reset view`.
   - The titles cross-fade with a blur.
 - **Narrative order (works for most topics):**
   1. Hero
@@ -65,7 +65,7 @@ The reference is a live 3D web page, screen-recorded at 1280×720 with a webcam 
 
 1. **Storyboard as a table** with the columns chapter | eyebrow | title | what appears or moves | camera | control. Aim for 8–14 chapters with one idea each. If the topic is ambiguous, show the table to the user first; otherwise proceed.
 2. **Map every concept to a primitive** (table below): things that send or receive become `actor`s, what flows becomes items (cubes), state becomes colour, homes become `panel`s and groupings become `zone`s. Don't invent new shapes unless the topic really needs one, and build it from `box()` if it does.
-3. **Write the chapters.** Each chapter is `{ eyebrow, title, center?, big?, cam:[P(position), P(target)], build(g) }`.
+3. **Write the chapters.** Centre every chapter's scene near the same spot (x and z within about 5 units), because a kept view doesn't re-aim at the next chapter. Each chapter is `{ eyebrow, title, center?, big?, cam:[P(position), P(target)], build(g) }`.
    - `build` adds everything to group `g`, and may return `update(dt, t)` for chapter logic.
    - Helpers register their own per-frame work with `tick(g, fn)`.
    - The engine discards the group, its labels, the status pills and the bar on chapter change, so there is no cleanup code.

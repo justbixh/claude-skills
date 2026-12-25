@@ -335,8 +335,10 @@ function drop(g) {
   g.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
 }
 const ROOM = 1.2;   // breathing room: every chapter's camera sits this many times further from its target
+let home;           // the pose of the last flight
+const moved = () => !tween && cam.position.distanceTo(home.p) + controls.target.distanceTo(home.t) > .05;   // the viewer has orbited, panned or zoomed since
 function flyTo([p, t], snap) {
-  p = t.clone().lerp(p, ROOM);
+  p = t.clone().lerp(p, ROOM); home = { p, t };
   if (snap) { cam.position.copy(p); controls.target.copy(t); tween = null; }
   else tween = { k:0, p0:cam.position.clone(), t0:controls.target.clone(), p1:p, t1:t };
   $('reset-view').classList.remove('show');
@@ -358,7 +360,7 @@ function go(i, snap = false) {
   h.innerHTML = '<div class="eyebrow"></div><div class="title"></div>';
   h.children[0].textContent = ch.eyebrow; h.children[1].textContent = ch.title;
   $('heads').append(h); h.offsetWidth; h.classList.remove('out');
-  flyTo(ch.cam, snap);
+  if (snap || !moved()) flyTo(ch.cam, snap);                      // keep the viewer's own view across chapters until Reset view
   [...$('dots').children].forEach((d, k) => d.classList.toggle('on', k === i));
 }
 chapters.forEach((_, i) => { const d = document.createElement('i'); d.onclick = () => go(i); $('dots').append(d); });

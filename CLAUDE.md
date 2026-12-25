@@ -36,16 +36,12 @@ How the template fits together (read in this order):
 - **Primitives (`box`, `actor`, `log`, `flow`, `hop`, `arc`, `zone`, `panel`, `building`, …).** All take the chapter group `g` first and register their own per-frame work with `tick(g, fn)`.
 - **`status()` / `ui.*`.** These add HUD pills and bottom-bar controls.
 - **`chapters` array.** Entries look like `{eyebrow, title, center?, big?, cam:[P(pos), P(target)], build(g)}`; `build` may return `update(dt, t)`.
-- **Chapter engine (`go`).** It discards the previous group, its labels, the status pills and the bar on every chapter change, which is why chapters need no cleanup code.
+- **Chapter engine (`go`).** It discards the previous group, its labels, the status pills and the bar on every chapter change, which is why chapters need no cleanup code. It skips `flyTo()` when `moved()` says the viewer has changed the camera, so their view carries across chapters until `Reset view`.
 
 Invariants that the tests rely on:
 
 - No `Math.random()`. Use the seeded `rnd()`, which is reseeded per chapter.
 - Movement uses `dt` only. Together these make `?t=` screenshots reproducible.
-
-## isometric-explainer-keep-view
-
-A copy of `isometric-explainer` with one behaviour change in the chapter engine: `go()` skips `flyTo()` when `moved()` says the viewer has changed the camera, and `Reset view` turns flights back on. The two skills are self-contained, so apply engine fixes to both templates.
 
 ## Testing the template
 
