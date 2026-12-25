@@ -9,7 +9,7 @@
     {
       "name": "justbixh-skills",
       "source": "./",
-      "description": "justbixh's skills: isometric-explainer (interactive 3D isometric explainers of how systems work).",
+      "description": "justbixh's skills: isometric-explainer (interactive 3D isometric explainers of how systems work) and isometric-explainer-keep-view (the same, keeping your camera view between chapters).",
       "category": "productivity",
       "keywords": ["skills", "explainer", "animation", "three.js", "system-design"]
     }

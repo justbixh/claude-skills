@@ -1,6 +1,6 @@
 ---
 name: isometric-explainer
-description: Build an interactive 3D isometric explainer (a single HTML file with Three.js) that teaches how a system works, with chapters, camera flights between them, a live simulation with controls, and free orbit/zoom. Use when the user wants an animated explainer, system-design or architecture walkthrough, "isometric animation", or a visual of how something flows (load balancers, queues, caching, DB replication, CI/CD, auth, Git). Software and systems first, but it also works for any process with things flowing between places (supply chains, logistics, money flows, biology).
+description: Build an interactive 3D isometric explainer (single HTML file) of how a system or process works, with chapters, a live simulation and orbit/zoom. Use for animated explainers, architecture walkthroughs, or visualising how something flows (queues, caching, CI/CD, supply chains).
 ---
 
 # Isometric explainer
@@ -18,7 +18,7 @@ The style reference is the "What is Kafka?" explainer by Piyush Garg; the colour
 The reference is a live 3D web page, screen-recorded at 1280×720 with a webcam bubble at the bottom right. Keep roughly the bottom-right 300×180 px free of important content.
 
 - **World:** white city blocks on a pale street grid (`#f5f5f7`), with low white buildings away from the stage. Everything is a box with flat colour and no textures. Shading is very flat: top faces show the exact palette colour, and front and side faces are about 85% of it. Shadows are soft light grey (≈`#dadada`) and fall to the right and toward the viewer, because the sun is at the back left.
-- **Camera:** perspective, FOV 30°, pitch about 40–50°, usually facing straight down −z. A tilted view is used only when it helps, e.g. looking down a row of actors. The stage is about 30 units wide.
+- **Camera:** perspective, FOV 30°, pitch about 40–50°, usually facing straight down −z. A tilted view is used only when it helps, e.g. looking down a row of actors. The stage is about 30 units wide. `ROOM` (default 1.2) pulls every chapter's camera back from its target by that factor; change it to zoom all chapters in or out at once.
 - **Palette** (Apple system colours). `C` is keyed by role, never by colour, so restyling one role can't silently change another:
 
   | Role (`C.` key) | Colour |

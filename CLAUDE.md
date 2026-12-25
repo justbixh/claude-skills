@@ -43,6 +43,10 @@ Invariants that the tests rely on:
 - No `Math.random()`. Use the seeded `rnd()`, which is reseeded per chapter.
 - Movement uses `dt` only. Together these make `?t=` screenshots reproducible.
 
+## isometric-explainer-keep-view
+
+A copy of `isometric-explainer` with one behaviour change in the chapter engine: `go()` skips `flyTo()` when `moved()` says the viewer has changed the camera, and `Reset view` turns flights back on. The two skills are self-contained, so apply engine fixes to both templates.
+
 ## Testing the template
 
 The page needs no server: open it via `file://`. Don't start a local HTTP server; the permission classifier has blocked that before.

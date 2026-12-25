@@ -334,7 +334,9 @@ function drop(g) {
   labels = labels.filter(l => { const mine = within(l.g, g); if (mine) l.el.remove(); return !mine; });
   g.traverse(o => { o.geometry?.dispose(); o.material?.dispose(); });
 }
+const ROOM = 1.2;   // breathing room: every chapter's camera sits this many times further from its target
 function flyTo([p, t], snap) {
+  p = t.clone().lerp(p, ROOM);
   if (snap) { cam.position.copy(p); controls.target.copy(t); tween = null; }
   else tween = { k:0, p0:cam.position.clone(), t0:controls.target.clone(), p1:p, t1:t };
   $('reset-view').classList.remove('show');
